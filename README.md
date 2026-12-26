@@ -1,21 +1,12 @@
-# bun-react-tailwind-template
+# Klik - An Agen AI untuk membantu UMKM melakukan pemasaran digital (dibangun untuk pengumpulan GDG On Campus IPB's Tech League 2027)
 
-To install dependencies:
-
-```bash
-bun install
-```
-
-To start a development server:
-
-```bash
-bun dev
-```
-
-To run for production:
-
-```bash
-bun start
-```
-
-This project was created using `bun init` in bun v1.3.10. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+To-do List README.md:
+(1) project header,
+(2) key features,
+(3) tech stack,
+(4) system prerequisites,
+(5) environment variables,
+(6) getting started,
+(7) usage example,
+(8) demo credentials,
+(9) license & acknowledgments
