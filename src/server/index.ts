@@ -1,32 +1,19 @@
-import { serve } from "bun";
+import { serve, sql } from "bun";
 import index from "../client/index.html";
+import { googleCallback, startGoogle, getMe, postLogout } from "./routes/auth.ts";
+
+await sql`SELECT 1`;
 
 const server = serve({
   routes: {
     // Serve index.html for all unmatched routes.
     "/*": index,
 
-    "/api/hello": {
-      async GET(req) {
-        return Response.json({
-          message: "Hello, world!",
-          method: "GET",
-        });
-      },
-      async PUT(req) {
-        return Response.json({
-          message: "Hello, world!",
-          method: "PUT",
-        });
-      },
-    },
-
-    "/api/hello/:name": async req => {
-      const name = req.params.name;
-      return Response.json({
-        message: `Hello, ${name}!`,
-      });
-    },
+    "/api/auth/google": { GET: startGoogle },
+    "/api/auth/google/callback": { GET: googleCallback },
+    "/api/auth/logout": { POST: postLogout },
+    "/api/me": { GET: getMe },
+    "/api/*": () => Response.json({ error: "Not found" }, { status: 404 })
   },
 
   development: process.env.NODE_ENV !== "production" && {
