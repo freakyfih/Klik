@@ -82,8 +82,5 @@ export async function googleCallback(req: BunRequest) {
   req.cookies.set(SESSION_COOKIE, token, { ...cookieOptions, maxAge: 60 * 60 * 24 * 7 });
   req.cookies.delete("oauth_state");
 
-  req.cookies.delete("oauth_state");
-
-    return Response.redirect("/", 302);
-  }
+  return Response.redirect("/", 302);
 }

@@ -1,16 +1,23 @@
-import "./index.css";
+import { Route, Routes } from "react-router-dom";
+import Navbar from "./components/navbar.tsx";
+import Blank from "./pages/blank.tsx"
+import RequireAuth  from "./components/requireAuth.tsx";
+import AuthPage from "./pages/auth.tsx";
 
 export function App() {
   return (
-    <div className="max-w-7xl mx-auto p-8 text-center relative z-10">
-      <div className="flex justify-center items-center gap-8 mb-8">
-      </div>
+    <Routes>
+      <Route path="/auth" element={<AuthPage />} />
+      <Route element={<RequireAuth/>}>
+      <Route path="/business" element={<Blank />} />
+      <Route path="/brand" element={<Blank/>} />
+        <Route element={<Navbar />}>
+          <Route path="/" element={<Blank/>} />
+          <Route path="/settings" element={<Blank />} />
+        </Route>
+      </Route>
 
-      <h1 className="text-5xl font-bold my-4 leading-tight">Bun + React</h1>
-      <p>
-        Edit <code className="bg-[#1a1a1a] px-2 py-1 rounded font-mono">src/App.tsx</code> and save to test HMR
-      </p>
-    </div>
+    </Routes>
   );
 }
 
