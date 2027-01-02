@@ -1,6 +1,7 @@
 import { serve, sql } from "bun";
 import index from "../client/index.html";
 import { googleCallback, startGoogle, getMe, postLogout } from "./routes/auth.ts";
+import { getNotifications, getNotification, markNotifAsRead, deleteNotification } from "./routes/notifications.ts";
 
 await sql`SELECT 1`;
 
@@ -12,7 +13,11 @@ const server = serve({
     "/api/auth/google": { GET: startGoogle },
     "/api/auth/google/callback": { GET: googleCallback },
     "/api/auth/logout": { POST: postLogout },
+    "/api/notifications": { GET: getNotifications },
+    "/api/notifications/:id": { GET: getNotification, DELETE: deleteNotification },
+    "/api/notifications/read": { POST: markNotifAsRead },
     "/api/me": { GET: getMe },
+
     "/api/*": () => Response.json({ error: "Not found" }, { status: 404 })
   },
 
