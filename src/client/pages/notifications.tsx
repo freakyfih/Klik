@@ -22,7 +22,7 @@ export default function NotificationsPage() {
     //Make the chat and return chat id to be inputted to state
     if (walkthrough_required || discussion) return navigate("/chat", { state: { agent_id, action } }); //Change agent_id and action to the return of the SQL INSERT
     setAcceptError(null);
-    const res = await fetch("/api/agents/run", {
+    const res = await fetch("/api/agents/run", { //API not yet created later for AI Integ
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ agent_id, action }),

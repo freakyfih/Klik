@@ -1,0 +1,24 @@
+ALTER TABLE users DROP COLUMN avatar_url;
+
+CREATE TABLE IF NOT EXISTS campaign (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  description TEXT NOT NULL,
+  prompt_description TEXT NOT NULL,
+  max_budget INT NOT NULL,
+  start_at TIMESTAMPTZ NOT NULL,
+  end_at TIMESTAMPTZ NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS ad_variant (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    campaign_id BIGINT NOT NULL REFERENCES campaign(id) ON DELETE CASCADE,
+    key_note TEXT NOT NULL,
+    wa_message TEXT NOT NULL,
+    success_score FLOAT NOT NULL,
+    image_url TEXT NOT NULL,
+    created_ad TIMESTAMPTZ NOT NULL DEFAULT now()
+)
